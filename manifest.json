@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Multimoji",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "See emoji on every website in the style you like: Discord, Twitter, Apple, Google, Microsoft and more.",
   "icons": {
     "16": "icons/icon16.png",
@@ -19,19 +19,37 @@
   },
   "background": {
     "service_worker": "src/background.js",
-    "scripts": ["src/sets.js", "src/background.js"]
+    "scripts": [
+      "src/sets.js",
+      "src/background.js"
+    ]
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["src/sets.js", "src/content.js"],
-      "css": ["src/content.css"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/sets.js",
+        "src/content.js",
+        "src/fields.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
       "run_at": "document_idle",
       "all_frames": true
     }
   ],
-  "permissions": ["storage", "activeTab"],
-  "host_permissions": ["https://cdn.jsdelivr.net/*"],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://cdn.jsdelivr.net/*",
+    "https://raw.githubusercontent.com/*"
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "multimoji@phoenixdoesstuff",

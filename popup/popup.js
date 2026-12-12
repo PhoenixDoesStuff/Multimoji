@@ -209,12 +209,65 @@ function setupDrag() {
   });
 }
 
+// ---------- updates ----------
+
+function timeAgo(ms) {
+  const min = Math.round((Date.now() - ms) / 60000);
+  if (min < 1) return 'just now';
+  if (min < 60) return min + ' min ago';
+  const h = Math.round(min / 60);
+  return h < 24 ? h + ' h ago' : Math.round(h / 24) + ' d ago';
+}
+
+function renderUpdate(state) {
+  const box = $('update');
+  const current = api.runtime.getManifest().version;
+  $('version').textContent = 'v' + current;
+  box.classList.remove('available', 'error');
+  $('update-actions').hidden = true;
+  $('update-help').hidden = true;
+  if (!state) return;
+  let text;
+  if (state.error === 'not-found') {
+    box.classList.add('error');
+    text = "Can't see the GitHub repo. It needs to be public for update checks.";
+  } else if (state.error) {
+    box.classList.add('error');
+    text = "Couldn't reach GitHub. Try again later.";
+  } else if (state.available) {
+    box.classList.add('available');
+    text = 'Version ' + state.latest + ' is available';
+    $('get-update').href = state.zip;
+    $('open-repo').href = state.repo + '/commits/main';
+    $('update-actions').hidden = false;
+    $('update-help').hidden = false;
+  } else {
+    text = 'Up to date · checked ' + timeAgo(state.checkedAt);
+  }
+  $('update-status').textContent = text;
+}
+
+async function checkNow() {
+  const btn = $('check');
+  btn.disabled = true;
+  $('update-status').textContent = 'Checking GitHub…';
+  let state = null;
+  try {
+    state = await api.runtime.sendMessage({ type: 'check-updates' });
+  } catch {}
+  renderUpdate(state || { error: 'offline' });
+  btn.disabled = false;
+}
+
 // ---------- wiring ----------
 
 async function init() {
   [host] = await Promise.all([findHost(), load()]);
   render();
   setupDrag();
+  const { update } = await api.storage.local.get('update');
+  renderUpdate(update);
+  $('check').addEventListener('click', checkNow);
 
   $('enabled').addEventListener('change', (e) => save({ enabled: e.target.checked }).then(render));
   $('swap-images').addEventListener('change', (e) => save({ swapImages: e.target.checked }));

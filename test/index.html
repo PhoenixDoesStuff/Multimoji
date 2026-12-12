@@ -17,17 +17,32 @@
   <div class="page">
     <div class="card" id="plain"><h3>Plain text</h3>Hello 😀 world 😂🥺 ❤️ 👍🏽 🔥 🎉 🐸 and a family 👨‍👩‍👧 plus a flag 🇯🇵 🏳️‍🌈</div>
     <div class="card" id="special"><h3>Keycaps & text-style symbols</h3>Keycap 1️⃣ #️⃣ · plain digits 123 # · ©️ vs © · ™ · ↔️</div>
-    <div class="card" id="skip"><h3>Should stay native</h3><code>code 😀</code> <textarea>textarea 😀</textarea> <span contenteditable="true">editable 😀</span></div>
+    <div class="card" id="skip"><h3>Code (now restyled)</h3><code>code 💀 block</code> <kbd>kbd 😀</kbd></div>
+    <div class="card" id="fields"><h3>Text boxes</h3>
+      <input id="in" value="input 💀 with emoji 🔥 here" style="width:260px;font:15px system-ui;padding:4px 6px">
+      <textarea id="ta" rows="3" style="width:300px;font:15px system-ui;display:block;margin-top:8px">textarea 💀 line one
+second line 🎉🐸</textarea>
+      <div id="ce" contenteditable="true" style="margin-top:8px;padding:6px;border:1px solid #ccc;border-radius:6px">editable <b>bold 💀</b> and <span style="color:#c0c">pink 🌸</span> text</div>
+      <input type="password" value="pw😀" style="margin-top:8px">
+    </div>
+    <div class="card" id="only"><h3>Element with only an emoji</h3><span id="lone" style="font-size:40px">💀</span> <button>👍</button></div>
+    <div class="card"><h3>Shadow DOM</h3><mm-shadow></mm-shadow></div>
     <div class="card" id="siteimg"><h3>Site emoji image (swapped)</h3><img class="emoji" alt="🔥" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f525.png"> inline image</div>
     <div class="card" id="dynamic"><h3>Added later</h3></div>
     <div class="card" id="edit"><h3>Text changed by the site</h3><span id="counter">count 0 ⭐</span></div>
   </div>
   <iframe src="popup-frame.html" title="Popup"></iframe>
 
+  <script>
+    customElements.define('mm-shadow', class extends HTMLElement {
+      constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<p>inside a shadow root 🦊 🌈</p>'; }
+    });
+  </script>
   <script src="shim.js"></script>
   <script src="../src/sets.js"></script>
   <script src="../src/background.js"></script>
   <script src="../src/content.js"></script>
+  <script src="../src/fields.js"></script>
   <script>
     setTimeout(() => {
       const p = document.createElement('p');

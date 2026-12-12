@@ -36,6 +36,24 @@
     </label>
   </main>
 
+  <section class="update" id="update">
+    <div class="update-row">
+      <div class="update-text">
+        <div><strong>Multimoji <span id="version"></span></strong></div>
+        <div id="update-status" class="muted" aria-live="polite">Checks GitHub for updates every 6 hours</div>
+      </div>
+      <button id="check" type="button">Check for updates</button>
+    </div>
+    <div id="update-actions" class="update-actions" hidden>
+      <a id="get-update" class="primary" target="_blank" rel="noopener">Download update</a>
+      <a id="open-repo" target="_blank" rel="noopener">What's new</a>
+    </div>
+    <p id="update-help" class="update-help" hidden>
+      Run <code>update.ps1</code> in the Multimoji folder (or <code>git pull</code>), or unzip the download over it.
+      Multimoji reloads itself within a minute.
+    </p>
+  </section>
+
   <footer>
     <button id="reset" type="button">Reset to Discord</button>
     <span id="status" aria-live="polite"></span>

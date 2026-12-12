@@ -16,6 +16,10 @@
     runtime: {
       onMessage: { addListener: (f) => messageListeners.push(f) },
       onInstalled: { addListener() {} },
+      onStartup: { addListener() {} },
+      getManifest: () => ({ version: '1.1.0' }),
+      getURL: (p) => new URL('../' + p, location.href).href,
+      reload: () => location.reload(),
       sendMessage: (msg) =>
         new Promise((resolve) => {
           for (const f of window.parent.__mmMessageListeners || messageListeners) {
@@ -32,8 +36,14 @@
           fire(patch);
         },
       },
+      local: {
+        get: async (k) => ({ [k]: JSON.parse(localStorage.getItem('mm-local-' + k) || 'null') || undefined }),
+        set: async (o) => Object.entries(o).forEach(([k, v]) => localStorage.setItem('mm-local-' + k, JSON.stringify(v))),
+      },
       onChanged: { addListener: (f) => changeListeners.push(f) },
     },
+    alarms: { create() {}, onAlarm: { addListener() {} } },
+    action: { setBadgeText: async () => {}, setBadgeBackgroundColor: async () => {} },
     tabs: { query: async () => [{ url: 'https://example.com/' }] },
   };
   window.__mmMessageListeners = messageListeners;
