@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Multimoji test page</title>
+  <link rel="stylesheet" href="../src/content.css">
+  <style>
+    body { margin: 0; display: flex; gap: 24px; padding: 20px; font: 16px/1.5 system-ui, sans-serif; background: #f2f3f5; }
+    .page { flex: 1; max-width: 640px; }
+    .card { background: #fff; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; }
+    h3 { margin: 0 0 6px; font-size: 13px; color: #666; text-transform: uppercase; }
+    iframe { width: 380px; height: 760px; border: 0; border-radius: 8px; box-shadow: 0 4px 20px #0003; flex: none; }
+    img.emoji { width: 22px; height: 22px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card" id="plain"><h3>Plain text</h3>Hello 😀 world 😂🥺 ❤️ 👍🏽 🔥 🎉 🐸 and a family 👨‍👩‍👧 plus a flag 🇯🇵 🏳️‍🌈</div>
+    <div class="card" id="special"><h3>Keycaps & text-style symbols</h3>Keycap 1️⃣ #️⃣ · plain digits 123 # · ©️ vs © · ™ · ↔️</div>
+    <div class="card" id="skip"><h3>Should stay native</h3><code>code 😀</code> <textarea>textarea 😀</textarea> <span contenteditable="true">editable 😀</span></div>
+    <div class="card" id="siteimg"><h3>Site emoji image (swapped)</h3><img class="emoji" alt="🔥" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f525.png"> inline image</div>
+    <div class="card" id="dynamic"><h3>Added later</h3></div>
+    <div class="card" id="edit"><h3>Text changed by the site</h3><span id="counter">count 0 ⭐</span></div>
+  </div>
+  <iframe src="popup-frame.html" title="Popup"></iframe>
+
+  <script src="shim.js"></script>
+  <script src="../src/sets.js"></script>
+  <script src="../src/background.js"></script>
+  <script src="../src/content.js"></script>
+  <script>
+    setTimeout(() => {
+      const p = document.createElement('p');
+      p.textContent = 'Inserted after load 🚀 🦄 🍕';
+      document.getElementById('dynamic').appendChild(p);
+    }, 800);
+    let n = 0;
+    const counter = document.getElementById('counter').firstChild;
+    setInterval(() => { if (n < 3) counter.data = 'count ' + ++n + ' ⭐'; }, 1000);
+  </script>
+</body>
+</html>

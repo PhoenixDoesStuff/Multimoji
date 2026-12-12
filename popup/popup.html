@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Multimoji</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img class="logo" src="../icons/icon48.png" alt="">
+    <h1>Multimoji</h1>
+    <label class="switch" title="Turn Multimoji on or off everywhere">
+      <input type="checkbox" id="enabled">
+      <span class="track"></span>
+    </label>
+  </header>
+
+  <main id="main">
+    <section class="site" id="site-section" hidden>
+      <label for="site-mode">On <strong id="site-host"></strong></label>
+      <select id="site-mode"></select>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Emoji sets</h2>
+        <span class="hint">Drag to reorder</span>
+      </div>
+      <p class="help">Turn on as many as you like. Emoji come from the top set; anything it doesn't have falls back to the next one down.</p>
+      <ol id="sets"></ol>
+    </section>
+
+    <label class="option">
+      <input type="checkbox" id="swap-images">
+      <span>Also restyle emoji images sites already draw (Twitter, Discord, Facebook…)</span>
+    </label>
+  </main>
+
+  <footer>
+    <button id="reset" type="button">Reset to Discord</button>
+    <span id="status" aria-live="polite"></span>
+  </footer>
+
+  <script src="../src/sets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

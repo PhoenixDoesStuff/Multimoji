@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Popup test</title>
+  <link rel="stylesheet" href="../popup/popup.css">
+  <base href="../popup/">
+</head>
+<body>
+  <script src="../test/shim.js"></script>
+  <script>
+    // Load the real popup markup and scripts into this frame.
+    fetch('popup.html').then((r) => r.text()).then((html) => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      document.body.innerHTML = doc.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g, '');
+      for (const src of ['../src/sets.js', 'popup.js']) {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = false;
+        document.body.appendChild(s);
+      }
+    });
+  </script>
+</body>
+</html>
